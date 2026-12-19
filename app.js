@@ -1,11 +1,11 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const CATN={photo:"사진",sun:"일출·노을",food:"식사",snack:"군것질",transit:"역",sight:"구경",home:"숙소"};
+const CATN={photo:"사진",sun:"일출·노을",food:"식사",snack:"군것질",transit:"역",sight:"구경",home:"숙소",wc:"화장실"};
 const MODE={subway:"지하철",ferry:"페리",car:"차"};
 const DATE={d21:"2026-12-21",d22:"2026-12-22",d23:"2026-12-23",d24:"2026-12-24",d25:"2026-12-25",d26:"2026-12-26"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let DATA,P,map,layer,segLines=[],hl=null,markers=[],me=null,watch=null,curDay=null;
+let DATA,P,map,layer,segLines=[],hl=null,markers=[],me=null,watch=null,curDay=null,stepLayer=null,pin=null;
 let done=store.get("done",{});
 
 function nyNow(){
@@ -24,6 +24,7 @@ function renderHome(){
   $("daycards").innerHTML=DATA.days.map(d=>`<button type="button" class="dc" data-d="${d.id}" style="--dc:${d.c}"><i></i><span><b>${esc(d.date)} · ${esc(d.title)}</b><small>${esc(d.sub)}</small><small>식사: ${esc(d.meals)}</small></span><em>${d.walkkm?`걷기<br>${d.walkkm}km`:""}</em></button>`).join("");
 }
 
+function imgBtn(imgs){if(!imgs||!imgs.length)return"";return `<button type="button" class="phb" data-img='${esc(JSON.stringify(imgs))}'>사진 보기 (${imgs.length}장)</button><div class="phs" hidden></div>`}
 function infoDl(o){if(!o)return"";return `<dl class="info">${Object.entries(o).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`}
 
 function openDay(id){
@@ -35,12 +36,17 @@ function openDay(id){
   let n=0;
   const html=[`<div class="dayinfo"><span>일출 ${curDay.sun[0]}</span><span>노을 ${curDay.sun[1]}</span>${curDay.walkkm?`<span>걷기 약 ${curDay.walkkm}km</span>`:""}<span>식사: ${esc(curDay.meals)}</span></div>`];
   if(curDay.notes)html.push(`<div class="notes">${curDay.notes.map(x=>`<p>${x}</p>`).join("")}</div>`);
+  if(curDay.wc&&curDay.wc.length)html.push(`<details class="wcs"><summary>🚻 이날 동선의 화장실 ${curDay.wc.length}곳</summary><ul>${curDay.wc.filter(k=>P[k]).map(k=>`<li data-wc="${k}"><b>${esc(P[k].n.replace("화장실 · ",""))}</b> ${esc(P[k].d)}</li>`).join("")}</ul><p class="sm">급할 땐 스타벅스·맥도날드도 돼요. 대부분 영수증에 적힌 비밀번호를 눌러야 문이 열려서, 제일 싼 걸 하나 사야 해요.</p></details>`);
   curDay.items.forEach((it,i)=>{
     if(it.k==="S"){
       n++;const p=P[it.p],id=curDay.id+"-"+i;
-      html.push(`<div class="st ${p.cat}${done[id]?" done":""}" data-i="${i}" data-n="${n}" data-id="${id}"><button type="button" class="num" aria-label="다녀옴 표시">${n}</button><div class="card"><div class="top"><span class="t">${esc(it.t)}</span><span class="n">${esc(p.n)}</span><span class="tag">${CATN[p.cat]}</span></div>${it.note?`<span class="note">${esc(it.note)}</span>`:""}<p class="desc">${esc(p.d)}</p>${infoDl(p.info)}<a class="gm" href="${gmap(it.p)}" target="_blank" rel="noopener">구글맵 앱에서 열기</a></div></div>`);
+      html.push(`<div class="st ${p.cat}${done[id]?" done":""}" data-i="${i}" data-n="${n}" data-id="${id}"><button type="button" class="num" aria-label="다녀옴 표시">${n}</button><div class="card"><div class="top"><span class="t">${esc(it.t)}</span><span class="n">${esc(p.n)}</span><span class="tag">${CATN[p.cat]}</span></div>${it.note?`<span class="note">${esc(it.note)}</span>`:""}<p class="desc">${esc(p.d)}</p>${infoDl(p.info)}${imgBtn(p.img)}<a class="gm" href="${gmap(it.p)}" target="_blank" rel="noopener">구글맵 앱에서 열기</a></div></div>`);
     }else if(it.k==="W"){
-      if(it.text)html.push(`<div class="walk${it.seg!=null?" tap":""}" data-i="${i}"><b>걷는 길</b> ${esc(it.text)}${it.seg!=null?`<span class="wk">지도에서 이 길 보기 ›</span>`:""}</div>`);
+      if(!it.text)return;
+      const st=it.steps||[];
+      const meta=it.min?` <span class="wm">약 ${it.min}분 · ${it.km}km</span>`:"";
+      const rows=st.map((r,j)=>`<li class="${r.t?"turn":"lm"}" data-j="${j}"><span class="sd">${r.t?"":"●"}</span><div><b>${esc(r.n)}</b>${r.at!=null&&!r.t?` <small>${r.at}m</small>`:""}${r.d?`<p>${esc(r.d)}</p>`:""}${imgBtn(r.img)}</div></li>`).join("");
+      html.push(`<div class="walk${it.seg!=null?" tap":""}" data-i="${i}"><div class="wh"><b>걷는 길</b>${meta}<br>${esc(it.text)}</div>${it.seg!=null?`<span class="wk">지도에서 출발점부터 보기 ›</span>`:""}${st.length?`<button type="button" class="wtog">지나가는 곳 ${st.length}개 ∨</button><ol class="steps" hidden>${rows}</ol>`:""}</div>`);
     }else{
       const y=/^#(FCCC0A|ffb400)/i.test(it.color||"")?" y":"";
       if(it.m==="car")html.push(`<div class="ride" data-i="${i}" style="--lc:#6b7280"><div class="hd"><span class="badge">차</span>${esc(P[it.from].n)} → ${esc(P[it.to].n)}</div><div class="tip">${esc(it.text)}</div></div>`);
@@ -77,6 +83,8 @@ function drawMap(){
     m.on("click",()=>{const i=g[0].i;selectItem(i,false);const el=document.querySelector(`.st[data-i="${i}"]`);el&&el.scrollIntoView({block:"start",behavior:"smooth"})});
     for(const x of g)markers[x.i]=m;
   }
+  for(const k of (curDay.wc||[])){const p=P[k];if(!p)continue;L.marker(p.ll,{icon:L.divIcon({className:"",html:'<div class="wcm">🚻</div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:-200}).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.d)}`).addTo(layer)}
+  stepLayer=L.layerGroup().addTo(layer);pin=null;
   setTimeout(()=>{map.invalidateSize();fitAll()},50);
 }
 window.__map=()=>map;
@@ -88,7 +96,23 @@ function selectItem(i,fly=true){
   const it=curDay.items[i];
   if(it.k==="S"){if(fly)map.flyTo(P[it.p].ll,Math.max(map.getZoom(),16),{duration:.6});markers[i]&&markers[i].openPopup()}
   else if(it.k==="T"){map.fitBounds([P[it.from].ll,P[it.to].ll],{padding:[40,40]})}
-  else if(it.k==="W"&&it.seg!=null){const ln=segLines[it.seg];if(!ln)return;if(hl)hl.remove();hl=L.polyline(ln.getLatLngs(),{color:"#facc15",weight:11,opacity:.6}).addTo(layer);ln.bringToFront();map.fitBounds(ln.getBounds(),{padding:[30,30]});setTimeout(()=>{if(hl){hl.remove();hl=null}},4000)}
+  else if(it.k==="W"&&it.seg!=null){showWalk(it);const ll=segLines[it.seg].getLatLngs();map.flyTo(ll[0],17,{duration:.6})}
+}
+function showWalk(it){
+  const ln=segLines[it.seg];if(!ln)return;
+  if(hl)hl.remove();hl=L.polyline(ln.getLatLngs(),{color:"#facc15",weight:11,opacity:.55}).addTo(layer);ln.bringToFront();
+  stepLayer.clearLayers();
+  (it.steps||[]).forEach((r,j)=>{
+    const lm=!r.t;
+    L.marker(r.ll,{icon:L.divIcon({className:"",html:lm?`<div class="sdm">${j+1}</div>`:`<div class="sdt"></div>`,iconSize:lm?[20,20]:[10,10],iconAnchor:lm?[10,10]:[5,5]}),zIndexOffset:500}).bindPopup(`<b>${esc(r.n)}</b>${r.d?"<br>"+esc(r.d):""}`).addTo(stepLayer);
+  });
+}
+function goStep(i,j){
+  const it=curDay.items[i],r=it.steps[j];showWalk(it);
+  map.flyTo(r.ll,18,{duration:.6});
+  if(pin)pin.remove();pin=L.circleMarker(r.ll,{radius:16,color:"#ef4444",weight:3,fill:false}).addTo(layer);
+  document.querySelectorAll(".steps li.on").forEach(e=>e.classList.remove("on"));
+  const li=document.querySelector(`.walk[data-i="${i}"] li[data-j="${j}"]`);li&&li.classList.add("on");
 }
 
 function markNext(){
@@ -151,9 +175,9 @@ function renderInfo(){
 <li><b>안전</b>: 밤엔 기관사·차장이 있는 가운데 칸, 텅 빈 칸은 피하기. 승강장 노란선 뒤에 서기.</li>
 </ul>
 <h2>공항 가는 법 (26일)</h2>
-<div class="box"><b>차량 추천.</b> 06:45 숙소 앞에서 우버나 미리 예약한 샌딩 차량을 타면 35~45분. 둘이 팁 포함 약 $90~110(12~15만 원).<br>기차(NJ Transit)는 둘이 약 $34(4.5만 원)로 싸지만, 새벽에 짐 끌고 펜역 계단·인파를 지나야 하고 뉴저지 쪽 열차 지연이 잦아요. 28일 첫 출근 전 마지막 비행기라 확실한 쪽을 추천해요.</div>
+<div class="box"><b>예약 완료.</b> 트립닷컴 샌딩 05:50 숙소 앞 출발 → 뉴어크 C터미널(약 40분). 05:40에 짐 들고 로비. 기사 정보는 26일 03:50까지 업데이트돼요. 예약번호는 '예약 정보' 화면에.<br>C터미널 아침은 게이트 C120~139 쪽 푸드홀(아침 샌드위치·팬케이크·커피). 1인 $15~25.</div>
 <h2>안전</h2>
-<ul><li>새벽과 밤엔 큰길로만. 이 앱의 걷는 길은 큰길 위주로 짰어요.</li><li>타임스스퀘어 인형탈은 사진 찍으면 돈 달라고 해요. 이브 인파 속 소매치기 조심.</li><li>휴대폰을 길 위에서 오래 들고 있지 않기.</li></ul>
+<ul><li>새벽과 밤엔 큰길로만. 이 앱의 걷는 길은 큰길 위주로 짰어요.</li><li>타임스스퀘어 인형탈은 사진 찍으면 돈 달라고 해요. 인파 속 소매치기 조심.</li><li>크리스마스 당일엔 경찰이 곳곳에 배치되고 가방 검사도 해요. 사람 많은 5번가에선 가방을 앞으로 메고, 인파가 몰려 꼼짝 못 하는 곳(록펠러 광장 안쪽)엔 들어가지 않아요.</li><li>휴대폰을 길 위에서 오래 들고 있지 않기.</li></ul>
 <h2>비상 연락</h2>
 <ul><li>경찰·구급·화재: 911</li><li>외교부 영사콜센터(24시간): +82-2-3210-0404</li><li>주뉴욕 총영사관: 460 Park Ave, +1-646-674-6000</li></ul>
 <h2>돈 아끼기 · 호구 안 되기</h2>
@@ -165,7 +189,7 @@ function renderInfo(){
 <li><b>필요한 앱</b>: Uber(비상용 이동), OpenTable(울프강 예약 확인). 지하철은 카드만 찍으면 돼서 앱 필요 없어요.</li>
 </ul>
 <h2>팁</h2>
-<ul><li>앉아서 먹는 식당: 세금 8.875% + 팁 18~20%. 카운터 주문 가게는 팁 안 내도 돼요.</li><li>토속촌은 팁 20%가 자동으로 붙어요.</li></ul>
+<ul><li>앉아서 먹는 식당: 세금 8.875% + 팁 18~20%. 카운터 주문 가게는 팁 안 내도 돼요.</li><li>계산서에 이미 팁(Gratuity)이 적혀 있으면 또 내지 않기.</li></ul>
 <h2>식당이 안 될 때 대체 후보</h2>
 <div class="box">계획한 곳이 문 닫았거나, 줄이 너무 길거나, 너무 비쌀 때만. 모두 코리아타운 근처(32번가 주변) 한식이라 '느끼한 음식 다음 마늘' 규칙에 맞아요.</div>
 <ul>
@@ -200,6 +224,10 @@ document.addEventListener("click",e=>{
   const dc=e.target.closest(".dc");if(dc){openDay(dc.dataset.d);return}
   const num=e.target.closest(".st .num");if(num){const st=num.closest(".st");const id=st.dataset.id;done[id]=!done[id];if(!done[id])delete done[id];store.set("done",done);st.classList.toggle("done",!!done[id]);markNext();return}
   if(e.target.closest(".gm"))return;
+  const phb=e.target.closest(".phb");if(phb){const box=phb.nextElementSibling;if(!box.innerHTML){const imgs=JSON.parse(phb.dataset.img);box.innerHTML=imgs.map(x=>`<figure><img src="${esc(x.u)}" loading="lazy" alt="${esc(x.cap)}"><figcaption>${esc(x.cap)}${x.src?` <span>${esc(x.src)}</span>`:""}</figcaption></figure>`).join("")}box.hidden=!box.hidden;phb.textContent=box.hidden?`사진 보기 (${JSON.parse(phb.dataset.img).length}장)`:"사진 닫기";return}
+  const wt=e.target.closest(".wtog");if(wt){const ol=wt.nextElementSibling;ol.hidden=!ol.hidden;const n=ol.children.length;wt.textContent=`지나가는 곳 ${n}개 ${ol.hidden?"∨":"∧"}`;const w=wt.closest(".walk");if(!ol.hidden)selectItem(+w.dataset.i);return}
+  const li=e.target.closest(".steps li");if(li){goStep(+li.closest(".walk").dataset.i,+li.dataset.j);return}
+  const wcl=e.target.closest("[data-wc]");if(wcl){map.flyTo(P[wcl.dataset.wc].ll,17,{duration:.6});return}
   const st=e.target.closest(".st");if(st){selectItem(+st.dataset.i);return}
   const ride=e.target.closest(".ride");if(ride){selectItem(+ride.dataset.i);return}
   const wk=e.target.closest(".walk.tap");if(wk){selectItem(+wk.dataset.i)}

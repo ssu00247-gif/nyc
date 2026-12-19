@@ -97,3 +97,21 @@ dl.info dd{margin:0}
 
 .walk.tap{cursor:pointer}
 .walk .wk{display:block;margin-top:2px;font-weight:700;color:var(--c);font-size:13px}
+.walk .wh{line-height:1.5}.walk .wm{font-size:12px;color:#666;font-weight:600}
+.wtog{margin-top:8px;border:1px solid #ddd;background:#fff;border-radius:16px;padding:5px 12px;font-size:13px;color:#333}
+.steps{list-style:none;margin:8px 0 0;padding:0 0 0 6px;border-left:3px solid var(--c,#0a5cff)}
+.steps li{display:flex;gap:8px;padding:7px 4px 7px 0;margin-left:-11px;cursor:pointer}
+.steps li .sd{flex:0 0 18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--c,#0a5cff);font-size:0}
+.steps li.turn .sd{flex-basis:10px;height:10px;margin:4px 4px 0 4px;border-width:2px;border-color:#999}
+.steps li.turn b{font-weight:500;color:#555;font-size:13px}
+.steps li p{margin:3px 0 0;font-size:13px;color:#444;line-height:1.5}
+.steps li small{color:#999}
+.steps li.on{background:#fff7d6;border-radius:8px}
+.sdm{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #ef4444;font:700 10px/14px system-ui;text-align:center;color:#111;box-sizing:border-box}
+.sdt{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #777;box-sizing:border-box}
+.wcm{font-size:15px;line-height:22px;text-align:center;width:22px;height:22px;background:#fff;border-radius:6px;box-shadow:0 1px 3px #0005}
+.wcs{margin:8px 0;padding:8px 12px;background:#f3f6ff;border-radius:10px;font-size:13px}.wcs summary{font-weight:600;cursor:pointer}.wcs ul{padding-left:18px;margin:6px 0}.wcs li{margin:4px 0;cursor:pointer}.wcs .sm{color:#666;margin:4px 0 0}
+.phb{display:inline-block;margin:6px 0 2px;border:1px solid #ccc;background:#fafafa;border-radius:14px;padding:4px 10px;font-size:12px}
+.phs{display:flex;gap:8px;overflow-x:auto;margin:6px 0;padding-bottom:4px}
+.phs figure{margin:0;flex:0 0 78%;max-width:320px}.phs img{width:100%;border-radius:8px;display:block;background:#eee;min-height:120px}
+.phs figcaption{font-size:12px;color:#444;margin-top:3px;line-height:1.4}.phs figcaption span{color:#999;font-size:10px}

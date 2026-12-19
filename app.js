@@ -5,7 +5,7 @@ const CATN={photo:"사진",sun:"일출·노을",food:"식사",snack:"군것질",
 const MODE={subway:"지하철",ferry:"페리",car:"차"};
 const DATE={d21:"2026-12-21",d22:"2026-12-22",d23:"2026-12-23",d24:"2026-12-24",d25:"2026-12-25",d26:"2026-12-26"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let DATA,P,map,layer,markers=[],me=null,watch=null,curDay=null;
+let DATA,P,map,layer,segLines=[],hl=null,markers=[],me=null,watch=null,curDay=null;
 let done=store.get("done",{});
 
 function nyNow(){
@@ -40,7 +40,7 @@ function openDay(id){
       n++;const p=P[it.p],id=curDay.id+"-"+i;
       html.push(`<div class="st ${p.cat}${done[id]?" done":""}" data-i="${i}" data-n="${n}" data-id="${id}"><button type="button" class="num" aria-label="다녀옴 표시">${n}</button><div class="card"><div class="top"><span class="t">${esc(it.t)}</span><span class="n">${esc(p.n)}</span><span class="tag">${CATN[p.cat]}</span></div>${it.note?`<span class="note">${esc(it.note)}</span>`:""}<p class="desc">${esc(p.d)}</p>${infoDl(p.info)}<a class="gm" href="${gmap(it.p)}" target="_blank" rel="noopener">구글맵 앱에서 열기</a></div></div>`);
     }else if(it.k==="W"){
-      if(it.text)html.push(`<div class="walk"><b>걷는 길</b> ${esc(it.text)}</div>`);
+      if(it.text)html.push(`<div class="walk${it.seg!=null?" tap":""}" data-i="${i}"><b>걷는 길</b> ${esc(it.text)}${it.seg!=null?`<span class="wk">지도에서 이 길 보기 ›</span>`:""}</div>`);
     }else{
       const y=/^#(FCCC0A|ffb400)/i.test(it.color||"")?" y":"";
       if(it.m==="car")html.push(`<div class="ride" data-i="${i}" style="--lc:#6b7280"><div class="hd"><span class="badge">차</span>${esc(P[it.from].n)} → ${esc(P[it.to].n)}</div><div class="tip">${esc(it.text)}</div></div>`);
@@ -58,20 +58,25 @@ function drawMap(){
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   }
   if(layer)layer.remove();
-  layer=L.layerGroup().addTo(map);markers=[];
+  layer=L.layerGroup().addTo(map);markers=[];segLines=[];hl=null;
   for(const s of curDay.segs){
     const o=s.m==="walk"?{color:curDay.c,weight:5,opacity:.85}:s.m==="car"?{color:"#6b7280",weight:4,dashArray:"2 8"}:{color:s.c,weight:6,dashArray:"10 8"};
-    L.polyline(s.g,o).addTo(layer);
+    segLines.push(L.polyline(s.g,o).addTo(layer));
   }
-  let n=0;const seen={};
+  const groups={};let n=0;
   curDay.items.forEach((it,i)=>{
-    if(it.k==="T"&&it.m!=="car"){for(const [k,lab] of [[it.from,"탑승"],[it.to,"하차"]]){const p=P[k];L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="mk" style="--k:${it.color};width:22px;height:22px;line-height:18px;font-size:10px;color:${/FCCC0A/i.test(it.color)?"#111":"#fff"}">${esc(it.line[0])}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindPopup(`<b>${lab}</b> ${esc(p.n)}<br>${esc(it.line)} ${esc(it.dir)}`).addTo(layer)}}
+    if(it.k==="T"&&it.m!=="car"){for(const [k,lab] of [[it.from,"탑승"],[it.to,"하차"]]){const p=P[k];if(p.cat!=="transit")continue;L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="mk" style="--k:${it.color};width:22px;height:22px;line-height:18px;font-size:10px;color:${/FCCC0A/i.test(it.color)?"#111":"#fff"}">${esc(it.line[0])}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindPopup(`<b>${lab}</b> ${esc(p.n)}<br>${esc(it.line)} ${esc(it.dir)}`).addTo(layer)}}
     if(it.k!=="S")return;n++;
-    const p=P[it.p];
-    const m=L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="mk ${p.cat}">${n}</div>`,iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:p.cat==="home"?-100:n}).bindPopup(`<b>${n}. ${esc(p.n)}</b><br>${esc(it.t)} ${esc(it.note||"")}`).addTo(layer);
-    m.on("click",()=>{selectItem(i,false);const el=document.querySelector(`.st[data-i="${i}"]`);el&&el.scrollIntoView({block:"start",behavior:"smooth"})});
-    markers[i]=m;
+    (groups[it.p]=groups[it.p]||[]).push({i,n,t:it.t,note:it.note});
   });
+  for(const [k,g] of Object.entries(groups)){
+    const p=P[k],home=p.cat==="home";
+    const label=home?"⌂":g.map(x=>x.n).join("·");
+    const w=home?30:Math.max(26,12+label.length*7);
+    const m=L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="mk ${p.cat}" style="width:${w}px;border-radius:13px;${home?"font-size:16px;line-height:24px;height:28px":""}">${label}</div>`,iconSize:[w,26],iconAnchor:[w/2,13]}),zIndexOffset:home?-100:g[0].n}).bindPopup(`<b>${esc(p.n)}</b><br>${g.map(x=>`${x.n}번 · ${esc(x.t)} ${esc(x.note||"")}`).join("<br>")}`).addTo(layer);
+    m.on("click",()=>{const i=g[0].i;selectItem(i,false);const el=document.querySelector(`.st[data-i="${i}"]`);el&&el.scrollIntoView({block:"start",behavior:"smooth"})});
+    for(const x of g)markers[x.i]=m;
+  }
   setTimeout(()=>{map.invalidateSize();fitAll()},50);
 }
 window.__map=()=>map;
@@ -83,6 +88,7 @@ function selectItem(i,fly=true){
   const it=curDay.items[i];
   if(it.k==="S"){if(fly)map.flyTo(P[it.p].ll,Math.max(map.getZoom(),16),{duration:.6});markers[i]&&markers[i].openPopup()}
   else if(it.k==="T"){map.fitBounds([P[it.from].ll,P[it.to].ll],{padding:[40,40]})}
+  else if(it.k==="W"&&it.seg!=null){const ln=segLines[it.seg];if(!ln)return;if(hl)hl.remove();hl=L.polyline(ln.getLatLngs(),{color:"#facc15",weight:11,opacity:.6}).addTo(layer);ln.bringToFront();map.fitBounds(ln.getBounds(),{padding:[30,30]});setTimeout(()=>{if(hl){hl.remove();hl=null}},4000)}
 }
 
 function markNext(){
@@ -194,7 +200,8 @@ document.addEventListener("click",e=>{
   const num=e.target.closest(".st .num");if(num){const st=num.closest(".st");const id=st.dataset.id;done[id]=!done[id];if(!done[id])delete done[id];store.set("done",done);st.classList.toggle("done",!!done[id]);markNext();return}
   if(e.target.closest(".gm"))return;
   const st=e.target.closest(".st");if(st){selectItem(+st.dataset.i);return}
-  const ride=e.target.closest(".ride");if(ride){selectItem(+ride.dataset.i)}
+  const ride=e.target.closest(".ride");if(ride){selectItem(+ride.dataset.i);return}
+  const wk=e.target.closest(".walk.tap");if(wk){selectItem(+wk.dataset.i)}
 });
 $("back").onclick=$("back2").onclick=()=>{show("home");renderHome()};
 $("openinfo").onclick=()=>{renderInfo();show("info")};

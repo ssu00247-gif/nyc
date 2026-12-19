@@ -94,3 +94,6 @@ dl.info dd{margin:0}
 #bf button{padding:0 16px;border-radius:10px;border:0;background:#111;color:#fff;font-weight:700}
 .err{color:#dc2626;font-weight:700}
 #book{display:flex;flex-direction:column;height:100vh}
+
+.walk.tap{cursor:pointer}
+.walk .wk{display:block;margin-top:2px;font-weight:700;color:var(--c);font-size:13px}

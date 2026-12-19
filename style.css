@@ -1,0 +1,61 @@
+:root{--bg:#fff;--ink:#111;--mut:#5b5f66;--line:#e4e6ea;--card:#f5f6f8;--c:#e6261f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--ink:#eef0f4;--mut:#a3a9b4;--line:#262b34;--card:#171b22}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer}
+#top{position:sticky;top:0;z-index:5;background:#111;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:auto}
+h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px}
+#now{background:#fff;color:#111;border:0;border-radius:22px;padding:8px 16px;font-weight:700;min-height:40px}
+#days{display:flex;gap:6px;overflow-x:auto;max-width:900px;margin:8px auto 0;scrollbar-width:none}
+#days::-webkit-scrollbar{display:none}
+#days button{flex:none;border:2px solid transparent;background:#2a2d33;color:#fff;border-radius:10px;padding:6px 10px;min-height:44px;text-align:left;line-height:1.15}
+#days button b{display:block;font-size:15px}
+#days button small{font-size:12px;opacity:.8}
+#days button[aria-current=true]{background:var(--dc);border-color:#fff}
+#days button.info{background:#444}
+#mapbox{position:sticky;top:var(--toph,112px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line);max-width:900px;margin:auto}
+#maphead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;font-size:14px;font-weight:600}
+#maptitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mapext{flex:none;color:var(--c);font-size:13px;text-decoration:none;border:1.5px solid var(--c);border-radius:6px;padding:3px 8px}
+#map{display:block;width:100%;height:34vh;min-height:220px;border:0;background:var(--card)}
+#mapbox.small #map{height:0;min-height:0}
+#offline{margin:0;padding:8px 12px;font-size:14px;color:var(--mut)}
+main{max-width:900px;margin:auto;padding:12px 12px 80px}
+#dayhead h2{margin:4px 0 2px;font-size:26px;line-height:1.1}
+#dayhead p{margin:0 0 6px;color:var(--mut);font-size:15px}
+.sun{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.sun span{background:var(--card);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+ol{list-style:none;margin:0;padding:0}
+li.s{position:relative;padding:2px 0 16px 38px}
+li.s::before{content:"";position:absolute;left:12px;top:8px;bottom:-8px;width:5px;background:var(--c)}
+li.s:last-child::before{display:none}
+li.s .dot{position:absolute;left:3px;top:4px;width:23px;height:23px;border-radius:50%;background:var(--bg);border:5px solid var(--c);padding:0}
+li.s.done .dot{background:var(--c)}
+li.s.done .body{opacity:.45}
+li.s.next .body{background:var(--card);outline:2px solid var(--c);border-radius:10px}
+.body{padding:4px 8px;margin:-4px -8px;border-radius:10px;cursor:pointer}
+.body:focus-visible,li.leg button:focus-visible,#days button:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+.t{font-weight:800;margin-right:6px}
+.ko{font-weight:700}
+.food .ko::before{content:"🍴 ";}
+.en{display:block;color:var(--mut);font-size:14px}
+.desc{display:block;font-size:15px;margin-top:2px}
+.note{display:block;font-size:15px;font-weight:700;color:var(--c)}
+li.s.sel .body{background:var(--card)}
+li.leg{margin:0 0 16px 38px}
+li.leg button{display:flex;gap:6px;align-items:center;width:100%;text-align:left;background:transparent;border:1.5px dashed var(--c);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:14px;min-height:44px}
+li.leg.sel button{background:var(--c);color:#fff;border-style:solid}
+li.leg b{color:inherit;flex:none}
+#info{display:none}
+body.showinfo #info{display:block}
+body.showinfo #list,body.showinfo #dayhead,body.showinfo #mapbox{display:none}
+#info h2{font-size:26px;margin:8px 0}
+#info h3{font-size:19px;margin:22px 0 6px}
+#info table{width:100%;border-collapse:collapse;font-size:15px}
+#info td,#info th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+#info p,#info li{font-size:15px}
+#info ul{padding-left:20px}
+.tip{background:var(--card);border-radius:10px;padding:10px 12px;margin:8px 0}
+@media(min-width:900px){#map{height:46vh}}

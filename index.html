@@ -1,1 +1,40 @@
-<!DOCTYPE html><meta charset="utf-8"><title>NYC</title><p>준비 중</p>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="뉴욕">
+<title>뉴욕 12월</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <h1>뉴욕 12월</h1>
+    <button id="now" type="button">지금</button>
+  </div>
+  <nav id="days" aria-label="날짜"></nav>
+</header>
+
+<section id="mapbox" aria-label="지도">
+  <div id="maphead"><span id="maptitle">장소를 누르면 여기에 지도가 떠요</span><a id="mapext" href="#" target="_blank" rel="noopener">구글맵 앱</a></div>
+  <iframe id="map" title="지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <p id="offline" hidden>인터넷이 끊겨서 지도를 못 불러와요. 일정은 그대로 볼 수 있어요.</p>
+</section>
+
+<main>
+  <div id="dayhead"></div>
+  <ol id="list"></ol>
+  <section id="info"></section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -20,7 +20,8 @@
   <header class="hhead"><h1>뉴욕 12월</h1><p>12.21 ~ 12.26 · 둘이서</p></header>
   <div id="nowcard"></div>
   <div id="daycards"></div>
-  <button id="openinfo" type="button" class="infobtn">여행 정보 · 지하철 타는 법 · 공항 · 비상연락</button>
+  <button id="openbook" type="button" class="infobtn bookbtn">예약 정보 (항공·숙소·식당·박물관)</button>
+  <button id="openinfo" type="button" class="infobtn">여행 정보 · 지하철 · 돈 아끼기 · 대체 식당 · 비상연락</button>
 </div>
 
 <div id="day" class="screen" hidden>
@@ -35,9 +36,15 @@
       <button id="locate" type="button">내 위치</button>
       <button id="fitall" type="button">전체 동선</button>
     </div>
+    <div id="needle" hidden aria-label="북쪽">N</div>
     <div class="legend"><span class="lg photo">사진</span><span class="lg sun">일출·노을</span><span class="lg food">식사</span><span class="lg snack">군것질</span><span class="lg transit">탑승·하차</span></div>
   </div>
   <div id="list" class="list"></div>
+</div>
+
+<div id="book" class="screen" hidden>
+  <header class="dhead"><button id="back3" type="button">‹ 날짜</button><div class="dtitle"><b>예약 정보</b></div><span></span></header>
+  <div id="bookbody" class="list"></div>
 </div>
 
 <div id="info" class="screen" hidden>
@@ -46,6 +53,7 @@
 </div>
 
 <script src="lib/leaflet.js"></script>
+<script src="lib/leaflet-rotate.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

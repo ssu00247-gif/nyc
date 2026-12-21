@@ -115,3 +115,5 @@ dl.info dd{margin:0}
 .phs{display:flex;gap:8px;overflow-x:auto;margin:6px 0;padding-bottom:4px}
 .phs figure{margin:0;flex:0 0 78%;max-width:320px}.phs img{width:100%;border-radius:8px;display:block;background:#eee;min-height:120px}
 .phs figcaption{font-size:12px;color:#444;margin-top:3px;line-height:1.4}.phs figcaption span{color:#999;font-size:10px}
+
+.note.todo{display:block;background:#fee2e2;color:#b91c1c;font-weight:700;padding:6px 8px;border-radius:8px;border:2px solid #ef4444;margin:4px 0}

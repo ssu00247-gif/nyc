@@ -383,3 +383,15 @@ P["wtc1"]=("WTC 코틀랜트역 (1선)", (40.7115, -74.0122), "transit", "오큘
 P["chambers1"]=("챔버스 St역 (1·2·3선)", (40.7155, -74.0094), "transit", "트라이베카 남쪽 역. 1선만 Canal St에 서요.", None)
 P["dekalb"]=("디캘브 애비뉴역 (Q선)", (40.6905, -73.9818), "transit", "브루클린 다운타운 역. 같은 승강장 건너편에서 맨해튼행으로 갈아타요.", None)
 EN.update({"nintendo":"Nintendo New York 10 Rockefeller Plaza","wgarden":"Brookfield Place Winter Garden","wtc1":"WTC Cortlandt station","chambers1":"Chambers St station 1 2 3","dekalb":"DeKalb Av station"})
+# 12/21 v16
+P["colhm"]=("콜럼버스서클 홀리데이 마켓", (40.7680, -73.9815), "sight",
+ "센트럴파크 남서쪽 입구에 서는 크리스마스 마켓. 빨간 지붕 가게 100여 개에 불이 켜져요. 보통 12월 24일까지 저녁 8시쯤까지 열어요(올해 정확한 시간은 확인 못 함). 쇼핑은 안 하고, 불 켜진 골목을 지나가며 분위기만 봐요.", None)
+P["dbc"]=("도이체방크 센터 (콜럼버스서클)", (40.7685, -73.9829), "sight",
+ "콜럼버스서클의 쌍둥이 유리 빌딩. 3~4층 큰 유리창 앞에 서면 불 켜진 센트럴파크 남쪽과 콜럼버스 동상이 내려다보여요. 실내라 비를 피할 수 있고 무료예요. 겨울엔 천장에 큰 별 조명을 달아요.", None)
+P["linc"]=("링컨센터", (40.7725, -73.9835), "sight",
+ "뉴욕 필하모닉·메트 오페라·뉴욕시티발레가 있는 공연장 단지(1960년대). 공연은 안 보고 밤 광장만 봐요. 가운데 분수 뒤로 메트 오페라하우스의 큰 아치 창과 샤갈 벽화 두 점이 밖에서 보이고, 12월엔 광장에 크리스마스 트리를 세워요.", None)
+P["l66"]=("66 St–링컨센터역 (1선)", (40.7734, -73.9822), "transit", "브로드웨이 아래 1선 역. Canal St까지 한 번에 가요.", None)
+P["wc_dbc"]=W_("화장실 · 도이체방크 센터",(40.7683,-73.9826),"지하 1층 홀푸드 마켓 안쪽 화장실. 무료.")
+EN.update({"colhm":"Columbus Circle Holiday Market","dbc":"Deutsche Bank Center Columbus Circle","linc":"Lincoln Center Josie Robertson Plaza","l66":"66 St Lincoln Center station"})
+
+VIA.update({"v_bway32":(40.7482,-73.9880)})

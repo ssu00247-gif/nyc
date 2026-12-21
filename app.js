@@ -40,7 +40,7 @@ function openDay(id){
   curDay.items.forEach((it,i)=>{
     if(it.k==="S"){
       n++;const p=P[it.p],id=curDay.id+"-"+i;
-      html.push(`<div class="st ${p.cat}${done[id]?" done":""}" data-i="${i}" data-n="${n}" data-id="${id}"><button type="button" class="num" aria-label="다녀옴 표시">${n}</button><div class="card"><div class="top"><span class="t">${esc(it.t)}</span><span class="n">${esc(p.n)}</span><span class="tag">${CATN[p.cat]}</span></div>${it.note?`<span class="note">${esc(it.note)}</span>`:""}<p class="desc">${esc(p.d)}</p>${infoDl(p.info)}${imgBtn(p.img)}<a class="gm" href="${gmap(it.p)}" target="_blank" rel="noopener">구글맵 앱에서 열기</a></div></div>`);
+      html.push(`<div class="st ${p.cat}${done[id]?" done":""}" data-i="${i}" data-n="${n}" data-id="${id}"><button type="button" class="num" aria-label="다녀옴 표시">${n}</button><div class="card"><div class="top"><span class="t">${esc(it.t)}</span><span class="n">${esc(p.n)}</span><span class="tag">${CATN[p.cat]}</span></div>${it.note?`<span class="note${it.note.startsWith("⚠️")?" todo":""}">${esc(it.note)}</span>`:""}<p class="desc">${esc(p.d)}</p>${infoDl(p.info)}${imgBtn(p.img)}<a class="gm" href="${gmap(it.p)}" target="_blank" rel="noopener">구글맵 앱에서 열기</a></div></div>`);
     }else if(it.k==="W"){
       if(!it.text)return;
       const st=it.steps||[];

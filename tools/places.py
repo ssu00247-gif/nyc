@@ -482,3 +482,4 @@ P["reggio"]=("카페 레지오", "119 MacDougal Street, New York, NY 10012", "fo
  {"메뉴":"카푸치노 약 $7, 핫초코, 티라미수·카놀리","시간":"보통 아침~자정","주의":"현금·카드 모두 가능, 자리 좁음"})
 P["w4"]=("W 4 St–Washington Sq역 (A·C·E·B·D·F·M)", (40.7322, -74.0003), "transit", "6번 애비뉴 아래 큰 환승역. 아래층이 주황색 B·D·F·M.", None)
 EN.update({"stmarks":"St Marks Place","astor":"Astor Place Alamo cube","reggio":"Caffe Reggio 119 MacDougal St","w4":"W 4 St Washington Sq station"})
+VIA.update({"v_jeff":(40.7345,-73.9992)})

@@ -440,3 +440,9 @@ P["cwater"]=("컨서버토리 워터 (모형 보트 연못)", (40.7743, -73.9671
 EN.update({"atl":"Atlantic Av Barclays Ctr station","d53":"7 Av station 53rd St","cwater":"Conservatory Water Central Park"})
 VIA.update({"v_cps7":(40.7660,-73.9775),"v_eastdr72":(40.7720,-73.9700),"v_5th55":(40.7617,-73.9754),"v_53_6th":(40.7615,-73.9790),"v_sp41":(40.6520,-74.0040)})
 VIA.update({"v_ramble":(40.7772,-73.9698)})
+# 12/22 v26
+P["sfields"]=("스트로베리 필즈 (이매진 모자이크)", (40.7757, -73.9750), "photo", "비틀스 존 레논 추모 공간(1985). 바닥의 흑백 모자이크 'IMAGINE' 원 위에 꽃이 늘 놓여 있어요. 레논이 살던 다코타 아파트 바로 길 건너예요.", None)
+P["dakota"]=("다코타 아파트", (40.7765, -73.9763), "photo", "1884년 지은 독일 고딕풍 고급 아파트. 존 레논이 살았고 1980년 이 정문 앞에서 총에 맞았어요. 외관만 봐요.", None)
+P["colc"]=("콜럼버스 서클", (40.7681, -73.9819), "photo", "맨해튼 도로 거리의 기준점(0마일) 원형 광장. 가운데 콜럼버스 동상, 공원 쪽 입구에 금색 메인 전함 기념비. 12월엔 크리스마스 마켓이 서요.", None)
+EN.update({"sfields":"Strawberry Fields Imagine mosaic","dakota":"The Dakota 1 W 72nd St","colc":"Columbus Circle"})
+VIA.update({"v_cpw65":(40.7710,-73.9790)})

@@ -414,3 +414,5 @@ EN.update({"ejen":"Ejen Korean 254 36th St Brooklyn"})
 P["r1_50"]=("50 St역 (1선)", (40.7617, -73.9838), "transit", "브로드웨이 50번가. 빨간색 1선이 Canal St까지 한 번에 가요.", None)
 EN.update({"r1_50":"50 St station 1 Broadway"})
 VIA.update({"v_4av20":(40.6650,-73.9905),"v_4av30":(40.6580,-73.9985),"v_47_6th":(40.7580,-73.9822)})
+
+VIA.update({"v_warrenpl":(40.6871,-73.9982),"v_cobpark":(40.6886,-73.9963),"v_2ndpl":(40.6797,-73.9975),"v_carroll_smith":(40.6800,-73.9920)})

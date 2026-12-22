@@ -446,3 +446,29 @@ P["dakota"]=("다코타 아파트", (40.7765, -73.9763), "photo", "1884년 지�
 P["colc"]=("콜럼버스 서클", (40.7681, -73.9819), "photo", "맨해튼 도로 거리의 기준점(0마일) 원형 광장. 가운데 콜럼버스 동상, 공원 쪽 입구에 금색 메인 전함 기념비. 12월엔 크리스마스 마켓이 서요.", None)
 EN.update({"sfields":"Strawberry Fields Imagine mosaic","dakota":"The Dakota 1 W 72nd St","colc":"Columbus Circle"})
 VIA.update({"v_cpw65":(40.7710,-73.9790)})
+# 12/22 v27
+P["sutton"]=("서튼 플레이스 공원", (40.7577, -73.9590), "photo", "57~58번가 동쪽 끝 강가 작은 전망 공원. 바로 옆 퀸스보로 다리(1909)가 정면으로 보여요. 고급 주택가 안쪽이라 관광객이 거의 없는 뷰 포인트.", None)
+P["rif"]=("루스벨트 아일랜드역 (F선)", (40.7590, -73.9531), "transit", "섬 가운데 지하 깊은 역. 주황색 F 'Manhattan' 방면 한 정거장이 Lexington Av/63 St.", None)
+P["lex63"]=("Lexington Av/63 St역 (F선)", (40.7646, -73.9662), "transit", "렉싱턴 애비뉴 63번가 출구로 나와 서쪽 파크 애비뉴로.", None)
+P["helm"]=("헴슬리 빌딩 · 메트라이프 빌딩", (40.7546, -73.9765), "photo", "파크 애비뉴 46번가에서 길이 빌딩 밑으로 뚫고 지나가요. 앞의 금색 시계탑 건물이 헴슬리(1929), 그 뒤를 막아선 거대한 건물이 메트라이프(1963, 옛 팬암 빌딩). 파크 애비뉴 북쪽에서 정면으로 보는 게 제일 멋있어요.", None)
+P["chrys"]=("크라이슬러 빌딩", (40.7516, -73.9755), "photo", "1930년 완공. 꼭대기 은색 비늘 왕관은 자동차 휠캡을 본떴어요. 엠파이어보다 1년 앞서 잠깐 세계 최고층이었어요. 렉싱턴 애비뉴 42번가 모퉁이에서 올려다봐요.", None)
+P["b42"]=("42 St–Bryant Pk역 (B·D·F·M선)", (40.7544, -73.9843), "transit", "6번 애비뉴 42번가. 주황색 D 'Downtown & Brooklyn' 승강장.", None)
+EN.update({"sutton":"Sutton Place Park","rif":"Roosevelt Island station F","lex63":"Lexington Av 63 St station","helm":"Helmsley Building Park Avenue","chrys":"Chrysler Building","b42":"42 St Bryant Park station"})
+VIA.update({"v_60_2nd":(40.7612,-73.9620),"v_ri_west":(40.7570,-73.9545),"v_park56b":(40.7610,-73.9705),"v_park50":(40.7563,-73.9745)})
+# 12/22 v28
+P["apple5"]=("애플 5번가 큐브", (40.7638, -73.9729), "photo", "플라자 맞은편 유리 정육면체 입구(2006). 매장은 지하라 위에서 큐브만 봐요. 24시간 여는 애플 매장으로 유명해요.", None)
+P["berg"]=("버그도프 굿먼 쇼윈도", (40.7636, -73.9740), "photo", "5번 애비뉴 58번가 고급 백화점(1928). 12월 쇼윈도는 뉴욕에서 제일 예술적인 크리스마스 쇼윈도로 꼽혀요. 밖에서만.", None)
+P["p432"]=("432 파크 애비뉴", (40.7615, -73.9718), "photo", "2015년 완공, 높이 426m의 연필처럼 가는 초고층 아파트. 창문이 전부 똑같은 정사각형이에요. 57번가에서 올려다봐요.", None)
+P["riw"]=("루스벨트 아일랜드 서쪽 강변길", (40.7560, -73.9555), "photo", "강 건너 맨해튼 미드타운 스카이라인과 유엔 본부가 정면으로 보이는 산책로. 벤치에 앉아 여유롭게 쉬기 좋아요.", None)
+P["smallpox"]=("천연두 병원 폐허 (렌윅 루인)", (40.7503, -73.9597), "photo", "1856년 지은 천연두 격리 병원의 고딕 석조 폐허. 뉴욕시 지정 랜드마크 중 유일한 폐허예요. 울타리 밖에서 봐요. 바로 남쪽 끝이 포 프리덤스 공원(루스벨트 대통령 기념, 보통 화요일 휴무).", None)
+P["lex59"]=("Lexington Av/59 St역 (N·R·W선)", (40.7627, -73.9676), "transit", "블루밍데일스 앞 역. 노란색 N 'Downtown & Brooklyn' 승강장.", None)
+EN.update({"apple5":"Apple Fifth Avenue","berg":"Bergdorf Goodman","p432":"432 Park Avenue","riw":"Roosevelt Island West Promenade","smallpox":"Renwick Smallpox Hospital ruins","lex59":"Lexington Av 59 St station"})
+VIA.update({"v_57_1st":(40.7585,-73.9628),"v_ri_east":(40.7560,-73.9520)})
+
+P["rit"]=("루스벨트 아일랜드 트램 정거장", (40.7573, -73.9540), "transit", "섬 쪽 트램 정거장.", None)
+P["smallpox"]=(P["smallpox"][0],"Renwick Ruin, Roosevelt Island, New York")+P["smallpox"][2:]
+P["rit"]=(P["rit"][0],"Roosevelt Island Tramway Station, Roosevelt Island, New York")+P["rit"][2:]
+P["riw"]=(P["riw"][0],(40.7545,-73.9578))+P["riw"][2:]
+P["smallpox"]=(P["smallpox"][0],(40.7514,-73.9586))+P["smallpox"][2:]
+P["rit"]=(P["rit"][0],(40.7570,-73.9534))+P["rit"][2:]
+P["riw"]=(P["riw"][0],(40.7556,-73.9560))+P["riw"][2:]

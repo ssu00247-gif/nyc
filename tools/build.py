@@ -34,7 +34,8 @@ MOD={"left":"좌회전","right":"우회전","slight left":"왼쪽으로","slight
 ARW={"left":"↰","right":"↱","slight left":"↖","slight right":"↗","sharp left":"↰","sharp right":"↱","straight":"↑","uturn":"↩"}
 REVN={"Avenue":"Ave","Street":"St","Boulevard":"Blvd","Place":"Pl","Drive":"Dr"}
 def rev(lat,lon):
-    r=get("https://nominatim.openstreetmap.org/reverse?"+urllib.parse.urlencode({"lat":f"{lat:.4f}","lon":f"{lon:.4f}","format":"json","zoom":17}))
+    try: r=get("https://nominatim.openstreetmap.org/reverse?"+urllib.parse.urlencode({"lat":f"{lat:.4f}","lon":f"{lon:.4f}","format":"json","zoom":17}))
+    except SystemExit: return ""
     a=r.get("address",{}) if isinstance(r,dict) else {}
     return a.get("road") or a.get("pedestrian") or a.get("footway") or a.get("path") or ""
 def walk(pts):

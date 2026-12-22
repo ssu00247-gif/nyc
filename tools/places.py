@@ -395,3 +395,12 @@ P["wc_dbc"]=W_("화장실 · 도이체방크 센터",(40.7683,-73.9826),"지하 
 EN.update({"colhm":"Columbus Circle Holiday Market","dbc":"Deutsche Bank Center Columbus Circle","linc":"Lincoln Center Josie Robertson Plaza","l66":"66 St Lincoln Center station"})
 
 VIA.update({"v_bway32":(40.7482,-73.9880)})
+# 12/22 v18 메이시스 실내 마켓
+P["macys"]=("메이시스 헤럴드스퀘어", (40.7508, -73.9890), "photo",
+ "1902년부터 이 자리. 한때 '세계 최대 백화점'. 추수감사절 퍼레이드를 여는 백화점이고, 12월 브로드웨이 쪽 쇼윈도는 매년 테마를 바꿔 꾸며요. 지하 Holiday Square는 지하층(Lower Level)에 업체 35곳 이상이 모인 실내 크리스마스 마켓이에요(10/31~1/3). 캐나다 메이플 시럽·캔디처럼 시식하며 구경할 수 있어요. 비를 안 맞는 곳이라 비 오는 날 코스로 좋아요. 마켓은 20:00 마감으로 잡아요. 매장 안 1902년 나무 에스컬레이터(7층 위쪽 구간)도 같이 타 보세요.",
+ {"마켓 시간":"11:00~20:00 (macys.com 기준)","24일":"매장이 18:00에 닫아요","입장":"무료 · 시식 가능","위치":"지하층(Lower Level) Holiday Square"})
+P["c50"]=("50 St역 (C·E선)", (40.7622, -73.9859), "transit", "8번 애비뉴 50번가. 파란색 E가 World Trade Center까지 한 번에 가요.", None)
+P["wtcE"]=("World Trade Center역 (E선 종점)", (40.7126, -74.0099), "transit", "E선 종점. 지하 통로로 오큘러스와 바로 이어져요.", None)
+EN.update({"c50":"50 St station C E 8th Ave","wtcE":"World Trade Center station E"})
+
+VIA.update({"v_6th43":(40.7550,-73.9838),"v_6th47":(40.7581,-73.9815),"v_47_5th":(40.7570,-73.9797)})

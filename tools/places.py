@@ -483,3 +483,9 @@ P["reggio"]=("카페 레지오", "119 MacDougal Street, New York, NY 10012", "fo
 P["w4"]=("W 4 St–Washington Sq역 (A·C·E·B·D·F·M)", (40.7322, -74.0003), "transit", "6번 애비뉴 아래 큰 환승역. 아래층이 주황색 B·D·F·M.", None)
 EN.update({"stmarks":"St Marks Place","astor":"Astor Place Alamo cube","reggio":"Caffe Reggio 119 MacDougal St","w4":"W 4 St Washington Sq station"})
 VIA.update({"v_jeff":(40.7345,-73.9992)})
+# 12/22 v32
+P["fg32"]=("푸드 갤러리 32 (Food Gallery 32)", "11 West 32nd Street, New York, NY 10001", "food",
+ "코리아타운 32번가의 2층짜리 한식 푸드코트. 여러 가게가 모여 있어서 각자 다른 걸 골라 먹을 수 있어요. 둘 다 김밥 말고 따뜻한 한식으로.",
+ {"메뉴":"라면·찌개류, 마라 드라이 핫팟, 떡볶이, 양념치킨, 한국식 핫도그 등","가격":"한 그릇 $13~18쯤(1.7만~2.4만 원). 둘이 약 $35(4.6만 원)","시간":"매일 11:00~23:00","평점":"구글 4.4 (리뷰 3,045개)","주문":"가게별로 주문·계산, 진동벨 받아서 자리로"})
+P["hmart"]=(P["hmart"][0],P["hmart"][1],P["hmart"][2],P["hmart"][3],{"살 것":"23~25일 컵라면만 5개 (마늘 들어간 한국 라면)","시간":"매일 08:00~23:00","위치":"38 W 32nd St 2층"})
+EN.update({"fg32":"Food Gallery 32 11 W 32nd St"})

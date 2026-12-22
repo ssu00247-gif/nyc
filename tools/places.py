@@ -502,3 +502,11 @@ P["ktown"]=("큰집 The Kunjip (코리아타운)", "32 West 32nd Street, New Yor
  {"메뉴":"순두부찌개, 김치찌개, 갈비, 반찬 리필","가격":"찌개 한 그릇 약 $20(2.7만 원, 추정). 둘이 세금·팁 포함 약 $55(7.3만 원)","시간":"24시간 (helpnewyork 2026 심야 맛집 목록)","대안":"사람이 많으면 바로 옆 감미옥(9 W 32nd St 2층, 24시간, 설렁탕)"})
 EN.update({"ktown":"The Kunjip 32 W 32nd St"})
 VIA.update({"v_mad52":(40.7590,-73.9755)})
+# 12/22 v35
+P["c81"]=("81 St–자연사박물관역 (B·C선)", (40.7813, -73.9720), "transit", "역 안에서 바로 박물관 지하 입구로 이어져요. 비 안 맞아요.", None)
+P["turnstyle"]=("턴스타일 지하상가", (40.7680, -73.9817), "sight", "콜럼버스 서클역 지하 통로에 있는 작은 가게·음식 노점 거리. 비 올 때 역 안에서 구경하기 좋아요.", None)
+P["c6bb"]=("브루클린 브리지–시티홀역 (4·5·6선)", (40.7131, -74.0041), "transit", "브루클린 브리지 맨해튼 쪽 끝 역. 초록색 6선 'Uptown' 방면.", None)
+P["prince"]=("프린스 St역 (R·W선)", (40.7243, -73.9977), "transit", "브로드웨이 프린스 스트리트. 소호 한가운데.", None)
+P["sohon"]=("소호 밤 거리 (그린 스트리트)", (40.7240, -74.0010), "photo", "숙소 동네. 19세기 주철(캐스트아이언) 건물 앞 비상계단에 크리스마스 조명. 그린·머서·프린스 스트리트를 지그재그로 걸어 숙소로.", None)
+EN.update({"c81":"81 St Museum of Natural History station","turnstyle":"Turnstyle Underground Market","c6bb":"Brooklyn Bridge City Hall station","prince":"Prince St station R W","sohon":"Greene Street SoHo"})
+VIA.update({"v_bbstairs":(40.7005,-73.9897)})

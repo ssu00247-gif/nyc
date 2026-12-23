@@ -563,3 +563,7 @@ P["apollo"]=("아폴로 베이글 Apollo Bagels (트라이베카)", "121 Reade S
 P["r14_1"]=("14 St역 (1·2·3선)", (40.7378,-74.0002), "transit", "7번 애비뉴 14번가. 나와서 14번가를 따라 서쪽으로.", None)
 P["ichiran"]=("이치란 라멘 미드타운 ICHIRAN Midtown", "132 West 31st Street, New York, NY 10001", "food", "후쿠오카 돈코츠 라멘 체인. 1인 칸막이 자리에서 맵기·마늘·면 익힘을 종이에 골라 주문해요. 마늘(garlic)은 '1쪽' 이상으로.", {"메뉴":"클래식 돈코츠 라멘 약 $20~23, 밥·계란 추가","가격":"둘이 세금·팁 포함 약 $60(8만 원)","시간":"수요일 12:00~20:00 (12시 오픈, 11시엔 닫혀 있어요)"})
 EN.update({"apollo":"Apollo Bagels 121 Reade St","ichiran":"Ichiran Midtown 132 W 31st St"})
+P["target34"]=("타깃 Target (헤럴드스퀘어)", "112 West 34th Street, New York, NY 10120", "shop", "미국 대형 마트. 과자·화장품·기념품을 싸게 사기 좋아요.", None)
+P["broadway_soho"]=("소호 브로드웨이 쇼핑 거리", (40.7230,-73.9985), "shop", "하우스턴~캐널 스트리트 사이 브로드웨이. 자라·유니클로·나이키·리복 등 큰 매장이 줄지어 있고 옆 골목에 편집숍이 많아요.", None)
+P["glossier"]=("글로시에 Glossier 플래그십", "72 Spring Street, New York, NY 10012", "shop", "뉴욕에서 시작한 화장품 브랜드의 본점. 테스트해 보고 살 수 있어요.", {"시간":"~20:00"})
+P["lacabra"]=("라 카브라 La Cabra (소호)", "284 Lafayette Street, New York, NY 10012", "food", "덴마크 오르후스에서 온 유명 카페. 카다몸 번이 대표 메뉴예요.", {"시간":"~20:00","대안":"페라라 Ferrara (195 Grand St, 1892년 이탈리아 빵집, ~22:00)"})

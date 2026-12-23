@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const CATN={photo:"사진",sun:"일출·노을",food:"식사",snack:"군것질",transit:"역",sight:"구경",home:"숙소",wc:"화장실"};
-const MODE={subway:"지하철",ferry:"페리",car:"차",bus:"버스"};
+const MODE={subway:"지하철",ferry:"페리",car:"차",bus:"버스",tram:"트램"};
 const DATE={d21:"2026-12-21",d22:"2026-12-22",d23:"2026-12-23",d24:"2026-12-24",d25:"2026-12-25",d26:"2026-12-26"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let DATA,P,map,layer,segLines=[],hl=null,markers=[],me=null,watch=null,curDay=null,stepLayer=null,pin=null;
